@@ -3,6 +3,16 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // mem0ai optionally imports AWS Bedrock / sqlite / pg — don't bundle those into routes
   serverExternalPackages: ["mem0ai", "better-sqlite3", "pg"],
+  async redirects() {
+    return [
+      {
+        source: "/blogs/shopify-in-pakistan",
+        destination:
+          "/blogs/shopify-in-pakistan-the-complete-2026-guide-to-launching-ranking-and-scaling-your-online-store",
+        permanent: true,
+      },
+    ];
+  },
   // Dev only: let shared tunnel links (VS Code Ports, Cloudflare) load the dev server's scripts.
   allowedDevOrigins: ["*.devtunnels.ms", "*.trycloudflare.com", "*.loca.lt"],
   images: {

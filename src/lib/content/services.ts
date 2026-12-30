@@ -114,9 +114,9 @@ const allServices: ServiceContent[] = [
       },
     ],
     timeline:
-      "Smaller chat or voice pilots often ship in a few weeks; multi-channel and deep integrations take longer. TODO: verify typical timelines per scope.",
+      "Smaller chat or voice pilots often ship in a few weeks; multi-channel and deep integrations take longer. We confirm the timeline in the proposal after discovery.",
     techStack: [
-      "Voice & chat platforms (e.g. Vapi, Twilio) — TODO: verify stack per project",
+      "Voice & chat platforms (e.g. Vapi, Twilio)",
       "Node.js / Python backends",
       "LangChain / LLM providers",
       "CRM & helpdesk APIs",
@@ -135,11 +135,11 @@ const allServices: ServiceContent[] = [
       },
       {
         q: "Do you train the bot on our docs and policies?",
-        a: "Yes — we connect your knowledge base and review responses before launch. TODO: verify data handling requirements.",
+        a: "Yes — we connect your knowledge base and review responses before launch. Access and data handling are agreed with you before we connect any systems.",
       },
       {
         q: "How is pricing structured?",
-        a: "Based on scope, channels, integrations, and support. We share a clear proposal after discovery; published starting prices are TODO.",
+        a: "Based on scope, channels, integrations, and support. We share a clear proposal after discovery.",
       },
     ],
     heroImage: "/Business-Cards/AI Voice & Chat Automation.png",

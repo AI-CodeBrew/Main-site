@@ -58,8 +58,28 @@ export function firstIssue(error: z.ZodError): string {
  * Defense in depth for admin-authored HTML: strips executable tags, inline event handlers
  * and javascript: URLs. Content is only writable by admins, so this is not a full sanitizer.
  */
+/** Old internal blog paths that 404 — map them to the live slug. */
+const LEGACY_BLOG_HREFS: Record<string, string> = {
+  "/blogs/shopify-in-pakistan":
+    "/blogs/shopify-in-pakistan-the-complete-2026-guide-to-launching-ranking-and-scaling-your-online-store",
+  "https://www.fynktech.com/blogs/shopify-in-pakistan":
+    "https://www.fynktech.com/blogs/shopify-in-pakistan-the-complete-2026-guide-to-launching-ranking-and-scaling-your-online-store",
+  "https://fynktech.com/blogs/shopify-in-pakistan":
+    "https://www.fynktech.com/blogs/shopify-in-pakistan-the-complete-2026-guide-to-launching-ranking-and-scaling-your-online-store",
+};
+
+export function rewriteLegacyBlogHrefs(html: string): string {
+  let out = html;
+  // Exact href match only — a prefix replace would corrupt the real Shopify guide slug.
+  for (const [from, to] of Object.entries(LEGACY_BLOG_HREFS)) {
+    const escaped = from.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    out = out.replace(new RegExp(`(href\\s*=\\s*["'])${escaped}(["'])`, "gi"), `$1${to}$2`);
+  }
+  return out;
+}
+
 export function sanitizeBlogHtml(html: string): string {
-  return html
+  return rewriteLegacyBlogHrefs(html)
     .replace(/<\s*(script|style|iframe|object|embed|form|link|meta|base)\b[\s\S]*?<\s*\/\s*\1\s*>/gi, "")
     .replace(/<\s*(script|style|iframe|object|embed|form|link|meta|base)\b[^>]*\/?>/gi, "")
     .replace(/\s+on[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")

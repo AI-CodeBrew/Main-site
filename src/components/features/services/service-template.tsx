@@ -156,7 +156,7 @@ export function ServiceTemplate({ service }: ServiceTemplateProps) {
         </div>
       </section>
 
-      {/* 7 — Case study or TODO */}
+      {/* 7 — Related work */}
       <section className="py-14 md:py-20">
         <div className="container-page max-w-3xl">
           <h2 className="text-2xl md:text-3xl font-bold mb-6" style={{ color: 'var(--heading)' }}>
@@ -189,12 +189,11 @@ export function ServiceTemplate({ service }: ServiceTemplateProps) {
             </div>
           ) : (
             <p className="text-body rounded-xl border border-dashed border-line p-6 leading-relaxed">
-              TODO: add a named case study for this service when client approval is available.
-              Dialcom is our public reference for voice, agents, and workflow — see{" "}
+              Dialcom is our public reference for voice, agents, and workflow. See{" "}
               <Link href="/case-studies" className="text-[#5A83FF] hover:underline">
                 case studies
-              </Link>
-              .
+              </Link>{" "}
+              for more.
             </p>
           )}
         </div>
@@ -212,7 +211,7 @@ export function ServiceTemplate({ service }: ServiceTemplateProps) {
             </p>
           ) : (
             <p className="text-lg text-body mb-4">
-              Starting price: TODO — we share a clear quote after discovery.
+              We share a clear quote after discovery.
             </p>
           )}
           <p className="text-body mb-4 font-medium">What affects your quote:</p>
